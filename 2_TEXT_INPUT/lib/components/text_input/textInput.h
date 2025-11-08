@@ -12,6 +12,9 @@ class TextInput{
 
         const sf::Text& getText() const;
         void setCharacterSize(unsigned int size);
+        sf::FloatRect getGlobalBounds() const;
+        sf::FloatRect getLocalBounds() const;
+        bool evaluateBoundaries(const sf::Vector2f& point) const;
 };
 
 
