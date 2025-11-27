@@ -7,12 +7,13 @@
 
 int main()
 {
-    sf::Vector2u videoDimensions{920u, 600u};
+    sf::Vector2u initialVideoDimensions{920u, 600u};
+    sf::Vector2u videoDimensions{initialVideoDimensions};
     sf::RectangleShape testRect({0.f,0.f});
     testRect.setOutlineColor(sf::Color::Red);
     testRect.setOutlineThickness(5);
     testRect.setFillColor(sf::Color::Transparent);
-    unsigned int fontSize{videoDimensions.x};
+    unsigned int fontSize{videoDimensions.x/5};
     auto window = sf::RenderWindow(sf::VideoMode(videoDimensions), "CMake SFML Project");
     
     window.setFramerateLimit(144);
@@ -32,6 +33,9 @@ int main()
 
     while (window.isOpen())
     {
+        videoDimensions = window.getSize();
+        sf::Vector2f videoRatio{videoDimensions.x / static_cast<float>(initialVideoDimensions.x),
+                                videoDimensions.y / static_cast<float>(initialVideoDimensions.y)};
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
@@ -48,6 +52,7 @@ int main()
             {
                 if (mouseButtonPressed->button == sf::Mouse::Button::Left)
                 {
+
                     sf::Vector2f mousePos{mouseButtonPressed->position};
                     std::cout << "the right button was pressed" << std::endl;
                     std::cout << "mouse x: " << mousePos.x << std::endl;
@@ -60,7 +65,7 @@ int main()
                     sf::Vector2f textLSize = textLocalBounds.size;
                     testRect.setSize(textLSize);
                     testRect.setPosition(textLPosition);
-                    bool isContained = text.evaluateBoundaries(mousePos);
+                    bool isContained = text.evaluateBoundaries(mousePos, videoRatio);
                     std::cout << "is contained: " << isContained << std::endl;
                     std::cout << "text x: " << textPosition.x << std::endl;
                     std::cout << "text y: " << textPosition.y << std::endl;
@@ -74,9 +79,10 @@ int main()
             }
             
         }
-        videoDimensions = window.getSize();
+        
+        
         fontSize = videoDimensions.x / 5;
-        text.setCharacterSize(fontSize);
+        //text.setCharacterSize(fontSize);
         window.clear();
         window.draw(text.getText());  // Mover aquí, fuera del bucle de eventos
         window.draw(testRect);

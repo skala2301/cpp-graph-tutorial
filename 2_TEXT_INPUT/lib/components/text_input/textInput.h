@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <memory>
+#include <iostream>
 
 class TextInput{
     protected:
@@ -14,7 +15,7 @@ class TextInput{
         void setCharacterSize(unsigned int size);
         sf::FloatRect getGlobalBounds() const;
         sf::FloatRect getLocalBounds() const;
-        bool evaluateBoundaries(const sf::Vector2f& point) const;
+        bool evaluateBoundaries(const sf::Vector2f& point, const sf::Vector2f& videoRatio) const;
 };
 
 

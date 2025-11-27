@@ -27,8 +27,14 @@ sf::FloatRect TextInput::getLocalBounds() const {
     return this->text->getLocalBounds();
 }
 
-bool TextInput::evaluateBoundaries(const sf::Vector2f& point) const {
+bool TextInput::evaluateBoundaries(const sf::Vector2f& point, const sf::Vector2f& videoRatio) const {
     sf::FloatRect textBounds = this->text->getLocalBounds();
     sf::Transform textInvTransform = this->text->getInverseTransform();
-    return textBounds.contains(point);
+    const sf::Vector2f currentPoint{point.x*videoRatio.x, point.y*videoRatio.y};
+    const float* matrix = textInvTransform.getMatrix();
+    constexpr size_t MATRIX_SIZE = 16;
+    for (size_t i = 0; i < MATRIX_SIZE; i++) {
+        std::cout << matrix[i] << " ";
+    }
+    return textBounds.contains(currentPoint);
 }
